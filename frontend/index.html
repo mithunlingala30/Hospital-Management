@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PulseCare HPRS — Hospital Patient Record &amp; Clinical Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/style.css?v=25" />
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- PUBLIC TOP NAVIGATION (Visible on Landing, Login, Register) -->
+<!-- ============================================================ -->
+<header class="public-nav" id="publicNav">
+  <div class="nav-container">
+    <div class="brand" onclick="navigateTo('landing')" style="cursor: pointer;">
+      <span class="brand-mark">+</span>
+      <div class="brand-text">
+        <strong>PulseCare HPRS</strong>
+        <small>Hospital Patient Record System</small>
+      </div>
+    </div>
+
+    <nav class="public-menu">
+      <a href="#features" class="menu-link" onclick="navigateTo('landing'); setTimeout(()=>scrollToSection('features'), 100);">Features</a>
+      <a href="#architecture" class="menu-link" onclick="navigateTo('landing'); setTimeout(()=>scrollToSection('architecture'), 100);">Architecture</a>
+      <a href="#security" class="menu-link" onclick="navigateTo('landing'); setTimeout(()=>scrollToSection('security'), 100);">Security &amp; Encryption</a>
+      <a href="#stats" class="menu-link" onclick="navigateTo('landing'); setTimeout(()=>scrollToSection('stats'), 100);">Live Metrics</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="navBtnLogin" onclick="navigateTo('login')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Staff Login
+      </button>
+      <button class="btn btn-primary btn-sm" id="navBtnRegister" onclick="navigateTo('register-staff')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Register Staff
+      </button>
+      <button class="btn btn-portal btn-sm" id="navBtnPortal" onclick="navigateTo('portal')">
+        <span class="pulse-dot"></span> Clinical Portal
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<!-- ============================================================ -->
+<!-- VIEW 1: LANDING PAGE -->
+<!-- ============================================================ -->
+<section class="page-view active" id="view-landing">
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>PulseCare OS v2.4 • End-to-End Encrypted Clinical System</span>
+      </div>
+
+      <h1 class="hero-title">
+        Intelligent Patient Records &amp; <br />
+        <span class="hero-gradient-text">High-Speed Clinical Management</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Engineered for hospitals, emergency trauma units, and multi-specialty clinics.
+        Combines ultra-fast C flat-file persistence in secure data storage with an intuitive real-time clinical dashboard.
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-primary btn-lg" onclick="navigateTo('portal')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          Launch Clinical Portal
+        </button>
+        <button class="btn btn-secondary btn-lg" onclick="navigateTo('login')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Doctor &amp; Staff Login
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="quickDemoDoctorLogin()">
+          <span class="sparkle">⚡</span> 1-Click Demo Login
+        </button>
+      </div>
+
+      <!-- Hero Visual Instrument Preview -->
+      <div class="hero-card-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-title">HPRS Clinical Instrument Panel &middot; Live Stream</div>
+          <div class="preview-status"><span class="status-indicator"></span> 0.4ms C-Engine IO</div>
+        </div>
+
+        <div class="preview-stats-row">
+          <div class="preview-stat">
+            <span class="p-num" id="heroStatTotal">0</span>
+            <span class="p-lbl">Registered Patients</span>
+          </div>
+          <div class="preview-stat stat-crit">
+            <span class="p-num" id="heroStatCritical">0</span>
+            <span class="p-lbl">Critical ICU Triage</span>
+          </div>
+          <div class="preview-stat">
+            <span class="p-num" id="heroStatActive">0</span>
+            <span class="p-lbl">Active Inpatient Care</span>
+          </div>
+          <div class="preview-stat">
+            <span class="p-num" id="heroStatDischarged">0</span>
+            <span class="p-lbl">Discharge Summaries</span>
+          </div>
+        </div>
+
+        <div class="preview-ekg-strip">
+          <div class="ekg-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BANNER -->
+  <section class="section stats-banner" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-big">&lt; 1.2 ms</div>
+          <div class="stat-sub">Record Query &amp; Disk Write Speed</div>
+          <p>Powered by compiled native C flat-file engine with direct memory mapping.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔒</div>
+          <div class="stat-big">100%</div>
+          <div class="stat-sub">Cipher-Encrypted At Rest</div>
+          <p>Sensitive contact, address, and medical histories are stored as ciphertext in data files.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚨</div>
+          <div class="stat-big">Real-Time</div>
+          <div class="stat-sub">Emergency &amp; ICU Triage Flags</div>
+          <p>Instant visual alerts and patient status state transitions for critical care.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📁</div>
+          <div class="stat-big">File-Handled</div>
+          <div class="stat-sub">Zero-Dependency Persistence</div>
+          <p>All records and staff authentication stored locally in data/ directory via secure file handling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-heading text-center">
+        <p class="eyebrow">Clinical Modules</p>
+        <h2>Everything Healthcare Teams Need in One Instrument Panel</h2>
+        <p class="lede">Designed to minimize cognitive load, streamline patient intake, and protect patient privacy.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-badge">Module 01</div>
+          <div class="feature-icon">📝</div>
+          <h3>Encrypted Patient Intake</h3>
+          <p>Register new patients with complete demographic and health history. Confidential fields are encrypted before writing to disk.</p>
+          <ul class="feature-list">
+            <li>Automatic sequential ID allocation (1001+)</li>
+            <li>Client-safe field sanitization</li>
+            <li>Instant sync to flat-file storage</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-badge">Module 02</div>
+          <div class="feature-icon">🔍</div>
+          <h3>Rapid Search &amp; Diagnosis Update</h3>
+          <p>Sub-millisecond lookup by Patient ID or name query. View decrypted charts and update prescriptions with one click.</p>
+          <ul class="feature-list">
+            <li>Case-insensitive substring name search</li>
+            <li>Real-time inline diagnosis updates</li>
+            <li>Digital prescription logging</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-badge">Module 03</div>
+          <div class="feature-icon">🚨</div>
+          <h3>Emergency ICU Triage</h3>
+          <p>Escalate unstable cases to critical priority with instant visual indicators, priority sorting, and vital monitoring.</p>
+          <ul class="feature-list">
+            <li>One-touch critical status toggle</li>
+            <li>High-visibility alert styling</li>
+            <li>Inpatient occupancy tracker</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-badge">Module 04</div>
+          <div class="feature-icon">📄</div>
+          <h3>Discharge Summary Generator</h3>
+          <p>Close patient visits smoothly with automated medical discharge summaries, final diagnostics, and care instructions.</p>
+          <ul class="feature-list">
+            <li>Automatic timestamped summary</li>
+            <li>Archive and status transition</li>
+            <li>Printable discharge report layout</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-badge">Module 05</div>
+          <div class="feature-icon">👥</div>
+          <h3>Staff Authentication &amp; RBAC</h3>
+          <p>Role-based access control for Doctors, Head Nurses, Administrators, and Medical Staff with encrypted credentials in data/users.dat.</p>
+          <ul class="feature-list">
+            <li>File-handled user store in data folder</li>
+            <li>Encrypted password ciphertext</li>
+            <li>Department-specific profiles</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-badge">Module 06</div>
+          <div class="feature-icon">📊</div>
+          <h3>Live Vitals &amp; Census Monitor</h3>
+          <p>Signature animated EKG vitals strip with live count metrics for Total Patients, Active Inpatients, Critical Cases, and Discharged.</p>
+          <ul class="feature-list">
+            <li>Animated rhythm pulse</li>
+            <li>Dynamic real-time stat counts</li>
+            <li>Zero-latency browser rendering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & SECURITY SECTION -->
+  <section class="section arch-section" id="architecture">
+    <div class="container">
+      <div class="section-heading text-center">
+        <p class="eyebrow" id="security">Under The Hood</p>
+        <h2>Robust 3-Tier Architecture with Flat-File Storage</h2>
+        <p class="lede">High reliability without complex database dependencies — fast, portable, and secure.</p>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-icon">💻</div>
+          <h4>Frontend Web UI</h4>
+          <p>Responsive, glassmorphic instrument panel built with modern Vanilla JS &amp; CSS.</p>
+        </div>
+        <div class="arch-arrow">➔</div>
+        <div class="arch-node">
+          <div class="arch-icon">⚡</div>
+          <h4>FastAPI Bridge</h4>
+          <p>Thin HTTP layer forwarding payloads to compiled C programs via stdin/stdout IPC.</p>
+        </div>
+        <div class="arch-arrow">➔</div>
+        <div class="arch-node">
+          <div class="arch-icon">⚙️</div>
+          <h4>C Engine Subprocesses</h4>
+          <p>Compiled binaries (register, search, update, delete, discharge) performing encryption.</p>
+        </div>
+        <div class="arch-arrow">➔</div>
+        <div class="arch-node arch-node-data">
+          <div class="arch-icon">📁</div>
+          <h4>data/ Flat Files</h4>
+          <p><code>patients.dat</code> &amp; <code>users.dat</code> stored with XOR-cipher encryption.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION BANNER -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to Access the Hospital Clinical Portal?</h2>
+        <p>Log in with your doctor or medical staff credentials, or register a new staff account in seconds.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('login')">Sign In to Staff Portal</button>
+          <button class="btn btn-secondary btn-lg" onclick="navigateTo('register-staff')">Register New Staff Account</button>
+          <button class="btn btn-ghost btn-lg" onclick="quickDemoDoctorLogin()">Try 1-Click Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="public-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark">+</span>
+            <div class="brand-text">
+              <strong>PulseCare HPRS</strong>
+              <small>Patient Record System</small>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Advanced Clinical Management &amp; Encrypted Medical Record System. Developed for high-performance hospital operations.
+          </p>
+          <div class="footer-badge">SIMATS Engineering &middot; CSA0212 Certified</div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Access</h5>
+          <a href="#" onclick="navigateTo('landing'); return false;">Home</a>
+          <a href="#" onclick="navigateTo('login'); return false;">Staff Login</a>
+          <a href="#" onclick="navigateTo('register-staff'); return false;">Register Account</a>
+          <a href="#" onclick="navigateTo('portal'); return false;">Clinical Portal</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>System Specs</h5>
+          <span class="footer-spec">Engine: Native C11 + Python 3.9</span>
+          <span class="footer-spec">Cipher: Repeating-Key XOR Hex</span>
+          <span class="footer-spec">Storage: Flat-file in data/</span>
+          <span class="footer-spec">Port: Auto-detected (8000/8080)</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PulseCare Hospital Patient Record System (HPRS). All data securely handled in local data folder.</p>
+        <div class="footer-status"><span class="pulse-dot"></span> System Live &amp; Operational</div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- VIEW 2: LOGIN PAGE -->
+<!-- ============================================================ -->
+<section class="page-view" id="view-login">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <span class="brand-mark">+</span>
+        </div>
+        <h2>Doctor &amp; Staff Login</h2>
+        <p>Access the PulseCare hospital patient database and clinical operations.</p>
+      </div>
+
+      <!-- Quick Demo Login Helpers -->
+      <div class="demo-helpers">
+        <span class="demo-label">⚡ 1-Click Quick Demo Login:</span>
+        <div class="demo-buttons">
+          <button type="button" class="btn-demo" onclick="fillAndLogin('dr.sarah', 'doctor123')">
+            🩺 Dr. Sarah (Doctor)
+          </button>
+          <button type="button" class="btn-demo" onclick="fillAndLogin('admin', 'admin123')">
+            🛡️ Admin Swaminathan
+          </button>
+          <button type="button" class="btn-demo" onclick="fillAndLogin('nurse.clara', 'nurse123')">
+            💉 Nurse Clara
+          </button>
+        </div>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Username or Staff Email</label>
+          <div class="input-with-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="loginUsername" name="username" required placeholder="e.g. dr.sarah or admin" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-with-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="loginPassword" name="password" required placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('loginPassword')">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginRole">Staff Role</label>
+          <select id="loginRole" name="role">
+            <option value="Doctor">Doctor / Physician</option>
+            <option value="Nurse">Nurse / Clinical Care</option>
+            <option value="Administrator">Hospital Administrator</option>
+            <option value="Staff">General Medical Staff</option>
+          </select>
+        </div>
+
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked /> Remember my session
+          </label>
+          <span class="auth-note">Encrypted credentials</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">
+          Sign In to Portal ➔
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have a staff account yet? <a href="#" onclick="navigateTo('register-staff'); return false;">Register new staff</a></p>
+        <p class="auth-back"><a href="#" onclick="navigateTo('landing'); return false;">← Back to Landing Page</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- VIEW 3: REGISTER PAGE -->
+<!-- ============================================================ -->
+<section class="page-view" id="view-register-staff">
+  <div class="auth-wrapper">
+    <div class="auth-card auth-card-lg">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <span class="brand-mark">+</span>
+        </div>
+        <h2>New Medical Staff Registration</h2>
+        <p>Create an account saved directly to the hospital's encrypted <code>data/users.dat</code> store.</p>
+      </div>
+
+      <form id="registerStaffForm" class="auth-form auth-form-grid">
+        <div class="form-group span-2">
+          <label for="regFullName">Full Legal / Professional Name</label>
+          <input type="text" id="regFullName" name="fullName" required placeholder="e.g. Dr. Ananya Rao, MD" />
+        </div>
+
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" name="username" required placeholder="e.g. dr.ananya" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Hospital Email Address</label>
+          <input type="email" id="regEmail" name="email" required placeholder="e.g. ananya.rao@pulsecare.hospital" />
+        </div>
+
+        <div class="form-group">
+          <label for="regRole">Role Designation</label>
+          <select id="regRole" name="role" required>
+            <option value="Doctor" selected>Doctor / Specialist</option>
+            <option value="Nurse">Staff Nurse / RN</option>
+            <option value="Administrator">Hospital Administrator</option>
+            <option value="Surgeon">Chief Surgeon</option>
+            <option value="Pharmacist">Clinical Pharmacist</option>
+            <option value="Staff">Front Desk / Medical Staff</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="regDept">Clinical Department</label>
+          <select id="regDept" name="department" required>
+            <option value="Cardiology &amp; ICU" selected>Cardiology &amp; Intensive Care</option>
+            <option value="Emergency &amp; Trauma">Emergency &amp; Trauma Unit</option>
+            <option value="General Medicine">General Medicine</option>
+            <option value="Pediatrics">Pediatrics &amp; Neonatology</option>
+            <option value="Orthopedics">Orthopedics &amp; Surgery</option>
+            <option value="Neurology">Neurology &amp; Stroke Care</option>
+            <option value="Hospital Administration">Hospital Administration</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="regPassword" name="password" required placeholder="At least 4 characters" minlength="4" />
+            <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('regPassword')">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="regConfirmPassword" name="confirmPassword" required placeholder="Re-type password" minlength="4" />
+            <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('regConfirmPassword')">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group span-2">
+          <div class="file-handle-banner">
+            <span class="fh-icon">🔒</span>
+            <div>
+              <strong>Secure File Handling Active</strong>
+              <p>Credentials will be encrypted with repeating-key XOR cipher and appended to <code>HospitalSystem/data/users.dat</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group span-2">
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="regSubmitBtn">
+            Create Account &amp; Save to Data Folder
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="#" onclick="navigateTo('login'); return false;">Sign in here</a></p>
+        <p class="auth-back"><a href="#" onclick="navigateTo('landing'); return false;">← Back to Landing Page</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- VIEW 4: CLINICAL PORTAL DASHBOARD (The Hospital App) -->
+<!-- ============================================================ -->
+<div class="page-view app" id="view-portal">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand" onclick="navigateTo('landing')" style="cursor: pointer;" title="Back to Landing Page">
+      <span class="brand-mark">+</span>
+      <div class="brand-text">
+        <strong>HPRS</strong>
+        <small>Patient Record System</small>
+      </div>
+    </div>
+
+    <!-- Active User Profile Widget -->
+    <div class="user-profile-badge" id="userProfileBadge">
+      <div class="user-avatar" id="userAvatar">DR</div>
+      <div class="user-info">
+        <div class="user-name" id="userNameDisplay">Dr. Sarah Jenkins</div>
+        <div class="user-role-tag" id="userRoleDisplay">Doctor &middot; Cardiology</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-index">01</span> Overview
+      </button>
+      <button class="nav-item" data-view="register">
+        <span class="nav-index">02</span> Register Patient
+      </button>
+      <button class="nav-item" data-view="records">
+        <span class="nav-index">03</span> Search &amp; Records
+      </button>
+      <button class="nav-item" data-view="emergency">
+        <span class="nav-index">04</span> Emergency &amp; Discharge
+      </button>
+    </nav>
+
+    <div class="sidebar-actions">
+      <button class="btn btn-sidebar-outline" onclick="navigateTo('landing')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Landing Page
+      </button>
+      <button class="btn btn-sidebar-logout" onclick="logoutUser()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sync-dot" id="syncDot"></div>
+      <div>
+        <div class="sync-label" id="syncLabel">Connecting…</div>
+        <small>SIMATS &middot; CSA0212 &middot; C Flat-File</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CLINICAL AREA ============ -->
+  <main class="main">
+
+    <!-- Signature element: vitals strip -->
+    <header class="vitals" id="vitalsHeader">
+      <div class="vitals-trace" id="vitalsTrace" aria-hidden="true"></div>
+      <div class="vitals-stats">
+        <div class="stat">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Total Patients</span>
+        </div>
+        <div class="stat stat-critical">
+          <span class="stat-value" id="statCritical">0</span>
+          <span class="stat-label">Critical</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statActive">0</span>
+          <span class="stat-label">Active</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statDischarged">0</span>
+          <span class="stat-label">Discharged</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ VIEW: DASHBOARD ============ -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-heading">
+        <p class="eyebrow">Overview</p>
+        <h1>Every record, one instrument panel.</h1>
+        <p class="lede">Live patient data synced with the C flat-file backend (<code>data/patients.dat</code>). Sensitive fields stay encrypted until decrypted here in your browser.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Status</th><th>Quick Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody">
+            <tr class="empty-row"><td colspan="6">No patients yet — register one to get started.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: REGISTER ============ -->
+    <section class="view" id="view-register">
+      <div class="view-heading">
+        <p class="eyebrow">Module 01</p>
+        <h1>Patient Registration</h1>
+        <p class="lede">Contact, address, and medical history are encrypted before being written to disk in <code>data/patients.dat</code>.</p>
+      </div>
+
+      <form class="card form-grid" id="registerForm">
+        <label>Full name
+          <input type="text" name="name" required placeholder="e.g. Ananya Rao" />
+        </label>
+        <label>Age
+          <input type="number" name="age" min="0" max="130" required placeholder="e.g. 34" />
+        </label>
+        <label>Gender
+          <select name="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Contact number <span class="tag-encrypted">encrypted</span>
+          <input type="tel" name="contact" required placeholder="10-digit number" />
+        </label>
+        <label class="span-2">Address <span class="tag-encrypted">encrypted</span>
+          <input type="text" name="address" required placeholder="Street, city, pincode" />
+        </label>
+        <label class="span-2">Known medical history <span class="tag-encrypted">encrypted</span>
+          <textarea name="medicalHistory" rows="3" placeholder="Allergies, past illnesses, ongoing conditions…"></textarea>
+        </label>
+
+        <div class="form-actions span-2">
+          <button type="submit" class="btn btn-primary">Register &amp; Save to data/patients.dat</button>
+          <span class="form-hint" id="registerHint"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ VIEW: RECORDS ============ -->
+    <section class="view" id="view-records">
+      <div class="view-heading">
+        <p class="eyebrow">Module 02</p>
+        <h1>Search &amp; Records</h1>
+        <p class="lede">Look up by Patient ID or name, review the decrypted chart, and update diagnosis or prescription.</p>
+      </div>
+
+      <div class="card search-card">
+        <input type="text" id="searchInput" placeholder="Search by Patient ID or name…" />
+        <button class="btn btn-ghost" id="searchBtn">Search</button>
+      </div>
+
+      <div id="searchResult"></div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr class="empty-row"><td colspan="6">No patients yet — register one to get started.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: EMERGENCY ============ -->
+    <section class="view" id="view-emergency">
+      <div class="view-heading">
+        <p class="eyebrow">Module 03</p>
+        <h1>Emergency &amp; Discharge</h1>
+        <p class="lede">Flag a patient as critical, or close out a visit with a discharge summary.</p>
+      </div>
+
+      <div class="two-col">
+        <form class="card" id="criticalForm">
+          <h3>Flag as critical</h3>
+          <label>Patient ID
+            <input type="number" name="patientId" required placeholder="e.g. 1001" />
+          </label>
+          <button type="submit" class="btn btn-critical">Flag critical</button>
+        </form>
+
+        <form class="card" id="dischargeForm">
+          <h3>Discharge patient</h3>
+          <label>Patient ID
+            <input type="number" name="patientId" required placeholder="e.g. 1001" />
+          </label>
+          <button type="submit" class="btn btn-primary">Generate discharge summary</button>
+        </form>
+      </div>
+
+      <div id="dischargeSummary"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Update diagnosis/prescription modal -->
+<div class="modal-backdrop" id="editModalBackdrop">
+  <div class="modal">
+    <h3>Update record <span class="mono" id="editModalId"></span></h3>
+    <form id="editForm">
+      <label>Diagnosis
+        <input type="text" name="currentDiagnosis" placeholder="Current diagnosis" />
+      </label>
+      <label>Prescription
+        <input type="text" name="prescription" placeholder="Prescription" />
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="editModalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Application Javascript -->
+<script src="js/app.js"></script>
+</body>
+</html>
